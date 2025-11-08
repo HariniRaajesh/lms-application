@@ -4,7 +4,7 @@ const mongoose = require('mongoose');
 const { app } = require('./app');
 
 const PORT = process.env.PORT || 5000;
-const MONGODB_URI = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/edunexus';
+const MONGODB_URI = process.env.MONGODB_URI || 'mongodb+srv://vedhamaniprabakar:prabavj1503@cluster0.bnrac.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0';
 
 async function start() {
   try {
@@ -37,7 +37,7 @@ async function start() {
 
     server.listen(PORT, () => {
       console.log('\n' + '='.repeat(60));
-      console.log('🚀 EduNexus LMS Server Started');
+      console.log('🚀 Nerdshub LMS Server Started');
       console.log('='.repeat(60));
       console.log(`📡 API Server: http://localhost:${PORT}`);
       console.log(`🗄️  Database: Connected to MongoDB`);

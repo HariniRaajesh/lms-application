@@ -28,7 +28,7 @@ async function uploadVideoToCloudinary(buffer) {
     const uploadStream = cloudinary.uploader.upload_stream(
       {
         resource_type: 'video',
-        folder: 'edunexus_lectures',
+        folder: 'Nerdshub_lectures',
         allowed_formats: ['mp4', 'webm', 'ogg', 'mov', 'flv', 'avi'],
         access_mode: 'public', // Ensure public access
         type: 'upload', // Standard upload type
@@ -57,7 +57,7 @@ async function uploadDocumentToCloudinary(buffer, originalName) {
     const uploadStream = cloudinary.uploader.upload_stream(
       {
         resource_type: 'auto', // Handles images and raw files
-        folder: 'edunexus_documents',
+        folder: 'Nerdshub_documents',
         allowed_formats: ['pdf', 'png', 'jpg', 'jpeg'],
         public_id: `${Date.now()}_${originalName?.split('.')[0] || 'document'}`,
         access_mode: 'public', // Ensure public access

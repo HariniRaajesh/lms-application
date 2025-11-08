@@ -568,7 +568,7 @@ DELETE /api/admin/users/:id    # Delete user
 ## 📞 Support
 
 For support and questions:
-- 📧 Email: support@edunexus.com
+- 📧 Email: support@nerdshub.co.in
 - 💬 GitHub Issues: [Create an issue](https://github.com/DeepenNehra/edunexus/issues)
 - 📖 Documentation: Check the `/docs` folder for detailed guides
 
