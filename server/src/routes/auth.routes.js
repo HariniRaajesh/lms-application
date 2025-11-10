@@ -40,7 +40,7 @@ router.get(
 // ⚠️ Use once to create the admin user, then remove this route for security.
 router.post('/create-admin', async (req, res) => {
   try {
-    const existingAdmin = await User.findOne({ email: 'admin@edunexus.com' });
+    const existingAdmin = await User.findOne({ email: 'admin@nerdshub.co.in' });
     if (existingAdmin) {
       return res.status(400).json({ message: '⚠️ Admin already exists.' });
     }
