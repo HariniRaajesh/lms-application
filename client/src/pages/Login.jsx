@@ -66,24 +66,9 @@ export default function Login() {
             </div>
           )}
 
-          {/* Google Sign In Button */}
-          <button
-            onClick={handleGoogleLogin}
-            className="w-full flex items-center justify-center gap-3 bg-white border-2 border-gray-300 px-4 py-3 rounded-lg font-semibold text-gray-700 hover:border-gray-400 hover:shadow-md transition-all duration-200"
-          >
-            <FcGoogle className="text-2xl" />
-            <span>Continue with Google</span>
-          </button>
+          
 
-          {/* Divider */}
-          <div className="relative my-6">
-            <div className="absolute inset-0 flex items-center">
-              <div className="w-full border-t border-gray-300"></div>
-            </div>
-            <div className="relative flex justify-center text-sm">
-              <span className="px-4 bg-white text-gray-500 font-medium">Or continue with email</span>
-            </div>
-          </div>
+          
 
           <form onSubmit={onSubmit} className="space-y-5">
             <div>
