@@ -8,6 +8,7 @@ export default function CreateCourse() {
   const navigate = useNavigate();
   const { user } = useSelector((s) => s.auth);
   const [form, setForm] = useState({ title: '', description: '' });
+  const [objectiveFile, setObjectiveFile] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
 
@@ -17,7 +18,20 @@ export default function CreateCourse() {
     setError(null);
 
     try {
-      const { data } = await api.post('/courses', form);
+      const formData = new FormData();
+      formData.append('title', form.title);
+      formData.append('description', form.description);
+
+      if (objectiveFile) {
+        formData.append('objectiveFile', objectiveFile);
+      }
+
+      const { data } = await api.post('/courses', formData, {
+        headers: {
+          'Content-Type': 'multipart/form-data',
+        },
+      });
+
       navigate(`/courses/${data.course._id}`);
     } catch (err) {
       setError(err.response?.data?.error || 'Failed to create course');
@@ -48,6 +62,7 @@ export default function CreateCourse() {
 
         <div className="bg-white rounded-xl shadow-lg p-8">
           <form onSubmit={handleSubmit} className="space-y-6">
+            {/* Title Input */}
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-2">
                 Course Title *
@@ -61,6 +76,7 @@ export default function CreateCourse() {
               />
             </div>
 
+            {/* Description Input */}
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-2">
                 Course Description *
@@ -75,12 +91,32 @@ export default function CreateCourse() {
               />
             </div>
 
+            {/* Course Objective File Upload */}
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-2">
+                Upload Course Objective (PDF or DOCX)
+              </label>
+              <input
+                type="file"
+                accept=".pdf,.doc,.docx"
+                onChange={(e) => setObjectiveFile(e.target.files[0])}
+                className="w-full border border-gray-300 px-4 py-2 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition"
+              />
+              {objectiveFile && (
+                <p className="mt-2 text-sm text-gray-500">
+                  Selected file: <span className="font-medium">{objectiveFile.name}</span>
+                </p>
+              )}
+            </div>
+
+            {/* Error Message */}
             {error && (
               <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg">
                 {error}
               </div>
             )}
 
+            {/* Buttons */}
             <div className="flex gap-4">
               <button
                 type="submit"

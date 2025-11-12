@@ -229,40 +229,25 @@ const Home = () => {
   return (
     <div className="bg-gradient-to-br from-blue-50 via-white to-purple-50">
       {/* Hero Section */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-16">
-        <div className="text-center">
-          <h1 className="text-5xl md:text-6xl font-extrabold text-gray-900 mb-6">
-            <span className="bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-purple-600">
-              Transform Your Future
-            </span>
-            <br />
-            <span className="text-gray-800">with Online Learning</span>
-          </h1>
-          <p className="text-xl text-gray-600 mb-8 max-w-3xl mx-auto">
-            Join thousands of learners worldwide. Access expert-led courses, interactive content, and real-time collaboration tools.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link
-              to="/courses"
-              className="bg-gradient-to-r from-blue-600 to-purple-600 text-white px-8 py-4 rounded-lg font-semibold hover:shadow-xl hover:scale-105 transition-all duration-200 text-lg"
-            >
-              Explore Courses
-            </Link>
-            <Link
-              to="/signup"
-              className="bg-white text-gray-800 px-8 py-4 rounded-lg font-semibold border-2 border-gray-200 hover:border-blue-600 hover:shadow-lg transition-all duration-200 text-lg"
-            >
-              Get Started Free
-            </Link>
-          </div>
-        </div>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-4">
+      <div className="text-center">
+        <h1 className="text-5xl md:text-6xl font-extrabold text-gray-900 mb-6">
+          <span className="bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-purple-600">
+            Transform Your Future
+          </span>
+          <br />
+          <span className="text-gray-800">with Online Learning</span>
+        </h1>
+        <p className="text-xl text-gray-600 mb-8 max-w-3xl mx-auto">
+          Join thousands of learners worldwide. Access expert-led courses, interactive content, and real-time collaboration tools.
+        </p>
       </div>
-
-      {/* Features Section */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <h2 className="text-3xl md:text-4xl font-bold text-center mb-12 text-gray-900">
-          Why Choose Nerdshub?
-        </h2>
+    </div>
+ 
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <h2 className="text-3xl md:text-4xl font-bold text-center mb-12 text-gray-900">
+        Why Choose Nerdshub?
+      </h2>
         <div className="grid md:grid-cols-3 gap-8">
           <div className="bg-white p-8 rounded-2xl shadow-lg hover:shadow-xl transition">
             <div className="w-14 h-14 bg-blue-100 rounded-xl flex items-center justify-center mb-4">

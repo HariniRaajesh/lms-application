@@ -11,14 +11,6 @@ export default function CoursesList() {
   useEffect(() => { 
     dispatch(fetchCourses()) 
   }, [dispatch])
-
-  // Optional: Uncomment if you want to require login to view courses
-  // useEffect(() => {
-  //   if (!token) {
-  //     navigate('/login')
-  //   }
-  // }, [token, navigate])
-
   return (
     <div className="bg-gradient-to-br from-blue-50 via-white to-purple-50 py-16 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto">
@@ -137,22 +129,7 @@ export default function CoursesList() {
                         {c.description}
                       </p>
                       <div className="flex items-center justify-between text-sm mb-5">
-                        <div className="flex items-center gap-2 text-gray-500">
-                          <div className="w-10 h-10 bg-gradient-to-br from-blue-100 to-purple-100 rounded-full flex items-center justify-center shadow-sm">
-                            <span className="text-lg">👨‍🏫</span>
-                          </div>
-                          <div>
-                            <p className="text-xs text-gray-400">Instructor</p>
-                            <p className="line-clamp-1 font-semibold text-gray-700">{c.instructor?.name || 'Unknown'}</p>
-                          </div>
-                        </div>
-                        <div className="flex items-center gap-2 text-gray-500 bg-gradient-to-br from-blue-50 to-purple-50 px-4 py-2 rounded-xl">
-                          <span className="text-lg">👥</span>
-                          <div>
-                            <p className="text-xs text-gray-400">Students</p>
-                            <p className="font-bold text-gray-700">{c.students?.length || 0}</p>
-                          </div>
-                        </div>
+                        
                       </div>
                       <div className="pt-4 border-t border-gray-100">
                         <span className="inline-flex items-center gap-2 text-blue-600 font-bold group-hover:text-purple-600 transition-colors text-base">

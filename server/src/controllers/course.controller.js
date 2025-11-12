@@ -54,5 +54,3 @@ async function enroll(req, res) {
 }
 
 module.exports = { listCourses, getCourse, createCourse, updateCourse, deleteCourse, enroll };
-
-

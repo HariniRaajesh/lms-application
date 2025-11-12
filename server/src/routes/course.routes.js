@@ -14,5 +14,3 @@ router.delete('/:id', requireAuth, requireRole('instructor', 'admin'), deleteCou
 router.post('/:id/enroll', requireAuth, requireRole('student', 'admin'), enroll);
 
 module.exports = router;
-
-
