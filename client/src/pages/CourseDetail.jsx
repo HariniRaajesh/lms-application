@@ -25,13 +25,16 @@ export default function CourseDetail() {
   const isEnrolled = current?.students?.includes(user?.id)
   const canManage = user && (user.role === 'admin' || current?.instructor?._id === user.id)
 
-  // Map course titles to PDF file paths
-const pdfLinks = {
-  'ai and digital skills': '/files/ai_and_digital_skills.pdf',
-  'employability skills': '/files/employability_skills.pdf',
-  'english for professional communication': '/files/english_for_professional_communication.pdf',
-  'devops fundamentals': '/files/devops_fundamentals.pdf'
-}
+  // ✅ Map course titles to PDF file paths (all lowercase for normalization)
+  const pdfLinks = {
+    'ai and digital skills': '/files/ai_and_digital_skills.pdf',
+    'employability skills': '/files/employability_skills.pdf',
+    'english for professional communication': '/files/english_for_professional_communication.pdf',
+    'devops fundamentals': '/files/devops_fundamentals.pdf',
+    'cloud computing master program': '/files/cloud_computing_master_program.pdf',
+    'ruby and ruby on rails web development': '/files/ruby.pdf',
+    'python full stack development master program' : '/files/python_full_stack.pdf',
+  }
 
 // Normalize function (case + punctuation)
 function normalize(str = '') {
@@ -176,7 +179,7 @@ const pdfMatchKey = Object.keys(pdfLinks).find(key =>
                     </svg>
                   </div>
                   <h3 className="text-xl font-bold mb-2 text-gray-900 group-hover:text-purple-600 transition-colors">Assignments</h3>
-                  <p className="text-gray-600 text-sm mb-4">Complete assignments and test your knowledge</p>
+                  <p className="text-gray-600 text-sm mb-4">Complete assignments and   your knowledge</p>
                   <span className="text-purple-600 font-semibold group-hover:text-pink-600 transition-colors flex items-center gap-2">
                     View Tasks →
                   </span>
