@@ -2,18 +2,18 @@ import { useEffect } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { useNavigate, useParams, Link } from 'react-router-dom'
 import { enrollInCourse, fetchCourse } from '../features/courses/courseSlice'
-
+ 
 export default function CourseDetail() {
   const { id } = useParams()
   const dispatch = useDispatch()
   const navigate = useNavigate()
   const { current, loading, error } = useSelector((s) => s.courses)
   const { user, token } = useSelector((s) => s.auth)
-
+ 
   useEffect(() => {
     dispatch(fetchCourse(id))
   }, [dispatch, id])
-
+ 
   const enroll = async () => {
     if (!token) return navigate('/login')
     const res = await dispatch(enrollInCourse(id))
@@ -21,10 +21,10 @@ export default function CourseDetail() {
       alert('Enrolled!')
     }
   }
-
+ 
   const isEnrolled = current?.students?.includes(user?.id)
   const canManage = user && (user.role === 'admin' || current?.instructor?._id === user.id)
-
+ 
   // ✅ Map course titles to PDF file paths (all lowercase for normalization)
   const pdfLinks = {
     'ai and digital skills': '/files/ai_and_digital_skills.pdf',
@@ -40,28 +40,28 @@ export default function CourseDetail() {
     'sharePoint for beginners master program' : '/files/sharepoint.pdf',
     'Software Testing Master Program' : '/files/Software_Testing_Master_Program.pdf',
   }
-
+ 
 // Normalize function (case + punctuation)
 function normalize(str = '') {
   return str.toLowerCase().replace(/[^a-z0-9\s]/g, '').trim()
 }
-
+ 
 // Normalize both course title and keys
 const normalizedTitle = normalize(current?.title || '')
-
+ 
 const pdfMatchKey = Object.keys(pdfLinks).find(key =>
   normalize(key).includes(normalizedTitle) || normalizedTitle.includes(normalize(key))
 )
   // Check if the course title matches one of the PDF keys
   const courseTitle = current?.title?.toLowerCase() || ''
-
+ 
   const backendBaseURL =
   import.meta.env.VITE_API_URL || 'http://localhost:5000';
   const pdfUrl = pdfMatchKey ? `${backendBaseURL}${pdfLinks[pdfMatchKey]}` : null;
-
-
-
-
+ 
+ 
+ 
+ 
   return (
     <div className="bg-gradient-to-br from-blue-50 via-white to-purple-50 py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-6xl mx-auto">
@@ -106,7 +106,7 @@ const pdfMatchKey = Object.keys(pdfLinks).find(key =>
                   </Link>
                 )}
               </div>
-
+ 
               {!isEnrolled && user?.role === 'student' && (
                 <button
                   className="bg-white text-blue-600 px-8 py-4 rounded-xl font-bold hover:shadow-2xl transition-all transform hover:scale-105 flex items-center gap-3 text-lg"
@@ -118,7 +118,7 @@ const pdfMatchKey = Object.keys(pdfLinks).find(key =>
                   Enroll in this Course
                 </button>
               )}
-
+ 
               {!token && (
                 <Link
                   to="/login"
@@ -130,7 +130,7 @@ const pdfMatchKey = Object.keys(pdfLinks).find(key =>
                   Login to Enroll
                 </Link>
               )}
-
+ 
               {isEnrolled && (
                 <div className="bg-green-500 bg-opacity-30 border-2 border-green-300 px-6 py-3 rounded-xl inline-flex items-center gap-2 font-semibold">
                   <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
@@ -140,12 +140,12 @@ const pdfMatchKey = Object.keys(pdfLinks).find(key =>
                 </div>
               )}
             </div>
-
+ 
             {/* Course Content Navigation */}
             <div className="mb-6">
               <h2 className="text-2xl font-bold text-gray-900 mb-4">Course Content</h2>
               <p className="text-gray-600 mb-6">Access all course materials and resources</p>
-
+ 
               {/* 📘 PDF Download Link (if matched) */}
               {pdfUrl && (
                 <a
@@ -158,7 +158,7 @@ const pdfMatchKey = Object.keys(pdfLinks).find(key =>
                 </a>
               )}
             </div>
-
+ 
             {/* Course Sections (Lectures, Assignments, Chat) */}
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
               <Link to={`/courses/${id}/lectures`} className="group bg-white p-8 rounded-2xl shadow-lg hover:shadow-2xl transition-all transform hover:scale-105 border-2 border-transparent hover:border-blue-500">
@@ -175,7 +175,7 @@ const pdfMatchKey = Object.keys(pdfLinks).find(key =>
                   </span>
                 </div>
               </Link>
-
+ 
               <Link to={`/courses/${id}/assignments`} className="group bg-white p-8 rounded-2xl shadow-lg hover:shadow-2xl transition-all transform hover:scale-105 border-2 border-transparent hover:border-purple-500">
                 <div className="flex flex-col items-center text-center">
                   <div className="w-20 h-20 bg-gradient-to-br from-purple-500 to-purple-600 rounded-2xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
@@ -190,7 +190,7 @@ const pdfMatchKey = Object.keys(pdfLinks).find(key =>
                   </span>
                 </div>
               </Link>
-
+ 
               <Link to={`/courses/${id}/chat`} className="group bg-white p-8 rounded-2xl shadow-lg hover:shadow-2xl transition-all transform hover:scale-105 border-2 border-transparent hover:border-pink-500">
                 <div className="flex flex-col items-center text-center">
                   <div className="w-20 h-20 bg-gradient-to-br from-pink-500 to-pink-600 rounded-2xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
