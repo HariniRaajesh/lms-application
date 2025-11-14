@@ -29,7 +29,8 @@ export default function Dashboard() {
   }
 
   const myCourses = user.role === 'instructor' 
-    ? courses.filter(c => c.instructor?._id === user.id)
+    //? courses.filter(c => c.instructor?._id === user.id)  #show specific course to instructor
+    ? courses
     : courses.filter(c => c.students?.includes(user.id))
 
   return (

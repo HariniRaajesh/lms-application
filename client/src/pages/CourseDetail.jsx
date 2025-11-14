@@ -32,8 +32,13 @@ export default function CourseDetail() {
     'english for professional communication': '/files/english_for_professional_communication.pdf',
     'devops fundamentals': '/files/devops_fundamentals.pdf',
     'cloud computing master program': '/files/cloud_computing_master_program.pdf',
-    'ruby and ruby on rails web development': '/files/ruby.pdf',
+    'Ruby and Ruby on Rails Web Development': '/files/ruby.pdf',
     'python full stack development master program' : '/files/python_full_stack.pdf',
+    'Accounting Fundamentals and Practices': '/files/accounting_course_syllabus.pdf',
+    'Power BI for Beginners Program' : '/files/powerbi.pdf',
+    'C# for Beginners Master Program' : '/files/csharp.pdf',
+    'sharePoint for beginners master program' : '/files/sharepoint.pdf',
+    'Software Testing Master Program' : '/files/Software_Testing_Master_Program.pdf',
   }
 
 // Normalize function (case + punctuation)
